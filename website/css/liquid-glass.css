@@ -1,0 +1,99 @@
+/* RouteRift — Liquid Glass refinements layered on main.css.
+   Extra glass surfaces, ambient light, and the hero aurora. */
+
+.aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  width: 60vw; height: 60vw;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+}
+.aurora::before {
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.5), transparent 65%);
+  top: -20vw; left: -10vw;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+.aurora::after {
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.45), transparent 65%);
+  bottom: -25vw; right: -10vw;
+  animation: drift 26s ease-in-out infinite alternate-reverse;
+}
+
+.hero { position: relative; }
+
+.glass-panel {
+  background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+.stat {
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--radius-sm);
+}
+.stat .num {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+.stat .lbl { color: var(--dim); font-size: 0.82rem; }
+
+.step-flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 2rem;
+  counter-reset: step;
+}
+.step-flow .step {
+  padding: 1.2rem 1.1rem;
+  border-left: 1px solid var(--border);
+  position: relative;
+}
+.step-flow .step::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--mono);
+  color: var(--primary);
+  font-size: 0.8rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.step-flow .step h4 { margin: 0 0 0.4rem; font-size: 1rem; }
+.step-flow .step p { color: var(--dim); font-size: 0.88rem; margin: 0; }
+
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(6vw, 4vw, 0) scale(1.15); }
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (max-width: 860px) {
+  .stat-row { grid-template-columns: 1fr 1fr; }
+  .step-flow { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  .stat-row, .step-flow { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora::before, .aurora::after { animation: none; }
+  .cursor { animation: none; }
+}

@@ -1,0 +1,13 @@
+[Unit]
+Description=RouteRift scheduled circuit rotation
+Documentation=https://izynu.github.io/RouteRift
+
+[Timer]
+# Default 15 minutes; `routerift` rewrites this file when the interval changes.
+OnUnitActiveSec=15min
+OnBootSec=2min
+Unit=routerift-rotate.service
+Persistent=true
+
+[Install]
+WantedBy=timers.target

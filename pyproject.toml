@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "routerift"
+version = "1.0.0"
+description = "Interactive Tor network and circuit controller for Kali Linux"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "izynu" }]
+keywords = ["tor", "network", "privacy", "kali", "tui", "routing"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Networking",
+]
+dependencies = [
+    "stem>=1.8.0",
+    "textual>=0.60.0",
+    "rich>=13.0.0",
+    "requests[socks]>=2.31.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+routerift = "routerift.cli.app:main"
+
+[project.urls]
+Homepage = "https://izynu.github.io/RouteRift"
+Repository = "https://github.com/izynu/RouteRift"
+
+[tool.setuptools.packages.find]
+include = ["routerift*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: requires a running Tor daemon",
+    "network: hits the public network",
+]

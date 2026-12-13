@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commands — RouteRift</title>
+  <meta name="description" content="Every CLI command and menu action, with the guarantees behind each result.">
+  <link rel="canonical" href="https://izynu.github.io/RouteRift/commands.html">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/liquid-glass.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="./"><span class="mark"></span> RouteRift</a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="commands.html" aria-current="page">Commands</a>
+        <a href="installation.html">Install</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="configuration.html">Configuration</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="https://github.com/izynu/RouteRift" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="doc-hero">
+      <div class="wrap">
+        <span class="eyebrow">RouteRift documentation</span>
+        <h1>Commands</h1>
+        <p>Every CLI command and menu action, with the guarantees behind each result.</p>
+      </div>
+    </section>
+    <div class="wrap doc-body">
+      <aside class="doc-nav" aria-label="On this page">
+        <a href="#cli">Command line</a>
+        <a href="#menus">Interactive menus</a>
+        <a href="#keys">Key bindings</a>
+      </aside>
+      <div class="doc-content">
+
+      <h2 id="cli">Command line</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>routerift</code></td><td>Launch the interactive terminal UI.</td></tr>
+            <tr><td><code>routerift --version</code></td><td>Print the installed version.</td></tr>
+            <tr><td><code>routerift status</code></td><td>One-shot routing and connection status.</td></tr>
+            <tr><td><code>routerift rotate</code></td><td>Rotate the circuit and verify the exit IP.</td></tr>
+            <tr><td><code>routerift rotate --non-interactive</code></td><td>Systemd mode; exits non-zero on failure.</td></tr>
+            <tr><td><code>routerift health</code></td><td>Run the full health check.</td></tr>
+            <tr><td><code>routerift menu &lt;id&gt;</code></td><td>Print a menu without the TUI.</td></tr>
+            <tr><td><code>routerift config</code></td><td>Show the effective merged configuration.</td></tr>
+            <tr><td><code>routerift diagnostics</code></td><td>Run diagnostics and export JSON.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="menus">Interactive menus</h2>
+      <h3>Connection Management</h3>
+<pre><code>1. Start System-wide Tor Routing
+2. Stop System-wide Tor Routing
+3. Restart Tor Service
+4. Check Connection Status
+5. Verify Tor Connectivity
+6. Check Network Routing
+7. Restore Previous Network State
+0. Back</code></pre>
+
+      <h3>IP &amp; Circuit Management</h3>
+<pre><code>1. Rotate Tor Circuit Now
+2. Request NEWNYM
+3. Check Current Exit IP
+4. Compare Previous and Current IP
+5. View Current Tor Status
+6. View Circuit Information
+7. View Rotation History
+0. Back</code></pre>
+
+      <h3>Automatic Rotation</h3>
+<pre><code>1. Enable Automatic Rotation
+2. Disable Automatic Rotation
+3. Configure Rotation Interval
+4. View Current Schedule
+5. Start Rotation Scheduler
+6. Stop Rotation Scheduler
+7. View Rotation History
+0. Back</code></pre>
+
+      <h3>Network Diagnostics</h3>
+<pre><code>1. Tor Service Health
+2. SOCKS5 Proxy Test
+3. DNS Leak Check
+4. IPv6 Leak Check
+5. Public IP Verification
+6. Firewall Rule Verification
+7. Complete System Health Check
+0. Back</code></pre>
+
+      <h3>Configuration &amp; Settings</h3>
+<pre><code>1. Tor Configuration
+2. Network Routing Configuration
+3. Configure Rotation Interval
+4. Configure Startup Behaviour
+5. Configure Logging
+6. View Application Version
+7. Restore Default Application Settings
+0. Back</code></pre>
+
+      <h3>Logs &amp; Activity</h3>
+<pre><code>1. View Application Logs
+2. View Tor Service Logs
+3. View Rotation History
+4. View Installation History
+5. Export Diagnostics
+6. Clear Application Logs
+0. Back</code></pre>
+
+      <h2 id="keys">Key bindings</h2>
+      <p><kbd>↑</kbd>/<kbd>↓</kbd> or <kbd>j</kbd>/<kbd>k</kbd> move, <kbd>Enter</kbd> selects, <kbd>Esc</kbd>/<kbd>Backspace</kbd> goes back, number keys jump directly to an item, <kbd>r</kbd> refreshes status, <kbd>q</kbd> quits.</p>
+    
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="./"><span class="mark"></span> RouteRift</a>
+        <p style="margin-top:0.8rem;max-width:36ch">An interactive Tor network and circuit controller for Kali Linux. Shift Circuits. Control Routes.</p>
+      </div>
+      <div>
+        <h4>Documentation</h4>
+        <a href="installation.html">Installation</a>
+        <a href="commands.html">Commands</a>
+        <a href="configuration.html">Configuration</a>
+        <a href="architecture.html">Architecture</a>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <a href="https://github.com/izynu/RouteRift" target="_blank" rel="noopener">GitHub</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <a href="features.html">Features</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/copy-button.js"></script>
+</body>
+</html>

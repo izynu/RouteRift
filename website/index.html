@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RouteRift — Shift Circuits. Control Routes.</title>
+  <meta name="description" content="RouteRift is an interactive terminal-based Tor network and circuit controller for Kali Linux. Rotate circuits, verify exit IPs, and route system traffic through Tor.">
+  <link rel="canonical" href="https://izynu.github.io/RouteRift/">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/liquid-glass.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <meta property="og:title" content="RouteRift — Tor network controller">
+  <meta property="og:description" content="Interactive Tor circuit controller for Kali Linux.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://izynu.github.io/RouteRift/">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="./"><span class="mark"></span> RouteRift</a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./">Home</a>
+        <a href="features.html">Features</a>
+        <a href="commands.html">Commands</a>
+        <a href="installation.html">Install</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="configuration.html">Configuration</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="https://github.com/izynu/RouteRift" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="aurora" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Kali Linux · Tor ControlPort</span>
+          <p class="tagline">Shift Circuits. Control Routes.</p>
+          <h1>Control your Tor network from one fast terminal.</h1>
+          <p class="lede">RouteRift is an interactive circuit and routing controller. Rotate circuits, verify the real exit IP, and push system traffic through Tor — with every result checked, never assumed.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="installation.html">Get Started</a>
+            <a class="btn btn-ghost" href="commands.html">View Documentation</a>
+            <a class="btn btn-ghost" href="https://github.com/izynu/RouteRift" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          <div class="stat-row">
+            <div class="stat glass"><div class="num">6</div><div class="lbl">menu sections</div></div>
+            <div class="stat glass"><div class="num">38</div><div class="lbl">CLI operations</div></div>
+            <div class="stat glass"><div class="num">NEWNYM</div><div class="lbl">verified rotation</div></div>
+            <div class="stat glass"><div class="num">fail-closed</div><div class="lbl">nftables routing</div></div>
+          </div>
+        </div>
+        <div class="terminal" aria-label="Illustrative terminal sample output">
+          <div class="term-bar">
+            <span class="term-dot" style="background:#f87171"></span>
+            <span class="term-dot" style="background:#fbbf24"></span>
+            <span class="term-dot" style="background:#34d399"></span>
+            <span class="term-title">routerift — sample session</span>
+          </div>
+          <div class="term-body" id="terminal-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Built for operators who need to know</h2>
+          <p>RouteRift talks to Tor's ControlPort directly, rotates circuits over NEWNYM, and confirms the exit IP through the SOCKS proxy before claiming success.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card glass reveal">
+            <div class="icon">↻</div>
+            <h3>Verified rotation</h3>
+            <p>A rotation only reports SUCCESS when a new circuit is built and a fresh request shows a different exit IP. Rate limits are surfaced, not hidden.</p>
+          </article>
+          <article class="card glass reveal">
+            <div class="icon">⛨</div>
+            <h3>Fail-closed routing</h3>
+            <p>System-wide mode redirects TCP and DNS to Tor through a dedicated nftables table and drops anything it cannot carry. No silent bypass.</p>
+          </article>
+          <article class="card glass reveal">
+            <div class="icon">◎</div>
+            <h3>Honest diagnostics</h3>
+            <p>Health, SOCKS, DNS-leak and IPv6-leak checks report inconclusive when they cannot measure — never a manufactured green.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>How it works</h2>
+          <p>Four stages, each with a real check before the next begins.</p>
+        </div>
+        <div class="step-flow glass-panel reveal">
+          <div class="step"><h4>Connect</h4><p>Authenticate to the ControlPort with cookie auth; confirm Tor is at 100% bootstrap.</p></div>
+          <div class="step"><h4>Rotate</h4><p>Send SIGNAL NEWNYM, then force a fresh stream so Tor actually builds a new path.</p></div>
+          <div class="step"><h4>Verify</h4><p>Probe the exit IP through SOCKS and compare it to the previous value.</p></div>
+          <div class="step"><h4>Route</h4><p>Optionally push system TCP and DNS through Tor's TransPort and DNSPort, fail-closed.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="grid grid-2">
+          <div class="reveal">
+            <div class="section-head">
+              <h2>Quick start</h2>
+              <p>Clone, install, run. Kali is the primary target.</p>
+            </div>
+<pre><code>git clone https://github.com/izynu/RouteRift
+cd RouteRift
+sudo ./install.sh
+routerift</code></pre>
+            <p style="color:var(--dim);font-size:0.9rem;margin-top:0.8rem">The installer verifies dependencies, builds an isolated virtual environment, and writes a Tor drop-in without touching your existing configuration.</p>
+          </div>
+          <div class="reveal">
+            <div class="section-head">
+              <h2>Security first</h2>
+              <p>What RouteRift deliberately does not do.</p>
+            </div>
+            <ul class="feature-list">
+              <li>Never flushes your firewall ruleset — it owns one table.</li>
+              <li>Never exposes the ControlPort beyond localhost.</li>
+              <li>Never logs the authentication cookie.</li>
+              <li>Never removes a Tor package it did not install.</li>
+              <li>Never reports success it has not verified.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="./"><span class="mark"></span> RouteRift</a>
+        <p style="margin-top:0.8rem;max-width:36ch">An interactive Tor network and circuit controller for Kali Linux. Shift Circuits. Control Routes.</p>
+      </div>
+      <div>
+        <h4>Documentation</h4>
+        <a href="installation.html">Installation</a>
+        <a href="commands.html">Commands</a>
+        <a href="configuration.html">Configuration</a>
+        <a href="architecture.html">Architecture</a>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <a href="https://github.com/izynu/RouteRift" target="_blank" rel="noopener">GitHub</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <a href="features.html">Features</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/copy-button.js"></script>
+  <script src="js/terminal-demo.js"></script>
+</body>
+</html>

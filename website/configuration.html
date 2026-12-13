@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration — RouteRift</title>
+  <meta name="description" content="Configuration files, scheduler settings, Tor authentication and logging.">
+  <link rel="canonical" href="https://izynu.github.io/RouteRift/configuration.html">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/liquid-glass.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="./"><span class="mark"></span> RouteRift</a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="commands.html">Commands</a>
+        <a href="installation.html">Install</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="configuration.html" aria-current="page">Configuration</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="https://github.com/izynu/RouteRift" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="doc-hero">
+      <div class="wrap">
+        <span class="eyebrow">RouteRift documentation</span>
+        <h1>Configuration</h1>
+        <p>Configuration files, scheduler settings, Tor authentication and logging.</p>
+      </div>
+    </section>
+    <div class="wrap doc-body">
+      <aside class="doc-nav" aria-label="On this page">
+        <a href="#files">Files</a>
+        <a href="#app">app.toml</a>
+        <a href="#tor">tor.toml</a>
+        <a href="#network">network.toml</a>
+        <a href="#scheduler">Scheduler</a>
+        <a href="#logging">Logging</a>
+        <a href="#permissions">Permissions</a>
+      </aside>
+      <div class="doc-content">
+
+      <h2 id="files">Files</h2>
+      <p>Settings merge from built-in defaults, then <code>/etc/routerift/*.toml</code>, then your user file. Unknown keys are rejected so a typo fails loudly.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>File</th><th>Controls</th></tr></thead>
+          <tbody>
+            <tr><td><code>app.toml</code></td><td>UI, reduced motion, log level, history, timeouts, verification services</td></tr>
+            <tr><td><code>tor.toml</code></td><td>ControlPort, SOCKS, TransPort, DNSPort, cookie path</td></tr>
+            <tr><td><code>network.toml</code></td><td>Excluded subnets, IPv6 mode, kill switch, firewall table</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="app">app.toml</h2>
+<pre><code>reduced_motion = false
+animations = true
+log_level = "info"
+history_size = 200
+exit_ip_cache_seconds = 20
+request_timeout_seconds = 8
+verify_services = [
+  "https://check.torproject.org/api/ip",
+  "https://api.ipify.org",
+  "https://icanhazip.com",
+]</code></pre>
+
+      <h2 id="tor">tor.toml</h2>
+<pre><code>control_host = "127.0.0.1"
+control_port = 9051
+socks_host = "127.0.0.1"
+socks_port = 9050
+trans_port = 9040
+dns_port = 5353
+cookie_path = "/run/tor/control.authcookie"
+service_name = "tor"</code></pre>
+
+      <h2 id="network">network.toml</h2>
+<pre><code>exclude_subnets = ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+exclude_lan = true
+ipv6_mode = "block"
+kill_switch = true
+dns_leak_protection = true
+firewall_table = "routerift"</code></pre>
+      <div class="note warn"><code>ipv6_mode = "block"</code> drops IPv6 at the firewall. <code>"disable"</code> turns IPv6 off at the kernel. <code>"ignore"</code> is an explicit opt-out that lets IPv6 through — only use it if you have another control in place.</div>
+
+      <h2 id="scheduler">Scheduler</h2>
+      <p>Set the interval in the UI or with <code>routerift</code>, in the form <code>90s</code>, <code>15m</code> or <code>2h</code>, within 60s–24h. State is stored at <code>/var/lib/routerift/schedule.json</code>.</p>
+
+      <h2 id="logging">Logging</h2>
+      <p>The application log lives at <code>/var/log/routerift/routerift.log</code>. Installer, updater and uninstaller logs sit alongside it. Log level is set in <code>app.toml</code>.</p>
+
+      <h2 id="permissions">Permissions</h2>
+      <p>Configuration files are written with mode <code>0600</code>; the config, data and log directories with mode <code>0750</code>.</p>
+    
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="./"><span class="mark"></span> RouteRift</a>
+        <p style="margin-top:0.8rem;max-width:36ch">An interactive Tor network and circuit controller for Kali Linux. Shift Circuits. Control Routes.</p>
+      </div>
+      <div>
+        <h4>Documentation</h4>
+        <a href="installation.html">Installation</a>
+        <a href="commands.html">Commands</a>
+        <a href="configuration.html">Configuration</a>
+        <a href="architecture.html">Architecture</a>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <a href="https://github.com/izynu/RouteRift" target="_blank" rel="noopener">GitHub</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <a href="features.html">Features</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/copy-button.js"></script>
+</body>
+</html>

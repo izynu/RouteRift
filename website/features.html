@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Features — RouteRift</title>
+  <meta name="description" content="Everything RouteRift implements, with the guarantees behind each capability.">
+  <link rel="canonical" href="https://izynu.github.io/RouteRift/features.html">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/liquid-glass.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="./"><span class="mark"></span> RouteRift</a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="features.html" aria-current="page">Features</a>
+        <a href="commands.html">Commands</a>
+        <a href="installation.html">Install</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="configuration.html">Configuration</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="https://github.com/izynu/RouteRift" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="doc-hero">
+      <div class="wrap">
+        <span class="eyebrow">RouteRift documentation</span>
+        <h1>Features</h1>
+        <p>Everything RouteRift implements, with the guarantees behind each capability.</p>
+      </div>
+    </section>
+    <div class="wrap doc-body">
+      <aside class="doc-nav" aria-label="On this page">
+        <a href="#routing">System-wide routing</a>
+        <a href="#manual">Manual rotation</a>
+        <a href="#auto">Automatic rotation</a>
+        <a href="#circuits">Circuits</a>
+        <a href="#verify">Exit IP verification</a>
+        <a href="#dns">DNS & IPv6</a>
+        <a href="#diagnostics">Diagnostics</a>
+        <a href="#cli">Interactive CLI</a>
+      </aside>
+      <div class="doc-content">
+
+      <h2 id="routing">System-wide Tor routing</h2>
+      <p>RouteRift redirects supported TCP through Tor's TransPort and DNS through Tor's DNSPort using a dedicated <code>inet routerift</code> nftables table. Loopback, the Tor process UID, the ControlPort and explicit LAN exceptions are excluded before redirection. Anything the table cannot carry is dropped.</p>
+      <div class="note warn">Tor does not carry general UDP. In system-wide mode, non-TCP external traffic fails closed by design.</div>
+
+      <h2 id="manual">Manual rotation</h2>
+      <p>Each rotation runs five checks: ControlPort reachable, authenticated, NEWNYM accepted, a new circuit built, and the exit IP verified through SOCKS. The result names the exact outcome — <code>SUCCESS</code>, <code>SAME_EXIT</code>, <code>RATE_LIMITED</code>, <code>NO_NEW_CIRCUIT</code> or a failure.</p>
+
+      <h2 id="auto">Automatic rotation</h2>
+      <p>Scheduled rotation uses a systemd timer on Kali and falls back to an in-process scheduler elsewhere. Intervals are validated between 60 seconds and 24 hours. The rotation manager holds a single lock, so two rotations can never overlap.</p>
+
+      <h2 id="circuits">Circuit intelligence</h2>
+      <ul>
+        <li>Live circuit list with exit relay nickname and fingerprint.</li>
+        <li>NEWNYM rate-limit handling with the retry window Tor reports.</li>
+        <li>Rotation history: previous IP, current IP, outcome and elapsed time.</li>
+      </ul>
+
+      <h2 id="verify">Exit IP verification</h2>
+      <p>Public-IP lookups run through Tor's SOCKS proxy, never directly. RouteRift asks multiple services and prefers the Tor Project's own check, which reports whether the address is a known exit.</p>
+
+      <h2 id="dns">DNS and IPv6</h2>
+      <p>DNS queries are compared between Tor's DNSPort and the system resolver; a leak is only asserted when both answered identically. IPv6 egress is actively tested, because Tor refuses IPv6 transport and any success is a leak.</p>
+
+      <h2 id="diagnostics">Diagnostics</h2>
+      <p>Process presence, ControlPort auth, bootstrap percent, SOCKS routing, exit IP, transport listeners, DNS, IPv6 and firewall state — each reported as PASS, WARN, FAIL, or SKIP with a reason.</p>
+
+      <h2 id="cli">Interactive CLI</h2>
+      <p>Six menu sections, arrow-key and number-key navigation, live status dots, elapsed timers on every operation, and a full result screen. A non-interactive mode drives the systemd timer through the same code path.</p>
+    
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="./"><span class="mark"></span> RouteRift</a>
+        <p style="margin-top:0.8rem;max-width:36ch">An interactive Tor network and circuit controller for Kali Linux. Shift Circuits. Control Routes.</p>
+      </div>
+      <div>
+        <h4>Documentation</h4>
+        <a href="installation.html">Installation</a>
+        <a href="commands.html">Commands</a>
+        <a href="configuration.html">Configuration</a>
+        <a href="architecture.html">Architecture</a>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <a href="https://github.com/izynu/RouteRift" target="_blank" rel="noopener">GitHub</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+        <a href="features.html">Features</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/copy-button.js"></script>
+</body>
+</html>
